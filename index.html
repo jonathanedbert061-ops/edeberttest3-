@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jonathan Edbert | Portfolio</title>
+  <style>
+    /* === RESET DASAR === */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html, body {
+      overflow-x: hidden;
+      background: radial-gradient(circle at center, #1b1b1b 0%, #0d0d0d 100%);
+      color: #eaeaea;
+      font-family: 'Poppins', sans-serif;
+      line-height: 1.6;
+      scroll-behavior: smooth;
+    }
+
+    /* === BATAS LEBAR HALAMAN === */
+    .container {
+      max-width: 950px;
+      margin: 0 auto;
+      padding: 0 15px;
+    }
+
+    /* === NAVBAR === */
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      background: rgba(20, 20, 20, 0.95);
+      backdrop-filter: blur(6px);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 22px 45px;
+      box-shadow: 0 2px 15px rgba(0, 0, 0, 0.7);
+      z-index: 1000;
+    }
+    nav img.logo {
+      height: 70px;
+      width: auto;
+      filter: drop-shadow(0 0 6px rgba(255,255,255,0.1));
+    }
+    nav ul {
+      list-style: none;
+      display: flex;
+      margin: 0;
+      padding: 0;
+    }
+    nav ul li {
+      margin-left: 35px;
+    }
+    nav ul li a {
+      color: #dcdcdc;
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 1.1em;
+      transition: color 0.3s ease;
+    }
+    nav ul li a:hover {
+      color: #ffffff;
+    }
+
+    /* === SECTION === */
+    section {
+      padding: 120px 20px;
+      text-align: center;
+      min-height: 100vh;
+    }
+
+    /* === HOME === */
+    #home {
+      display: flex;
+      flex-direction: row;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      gap: 60px;
+      background: radial-gradient(circle at center, #222 0%, #0f0f0f 100%);
+      text-align: left;
+    }
+    #home .home-text {
+      max-width: 450px;
+    }
+    #home h1 {
+      font-size: 2.8em;
+      color: #fff;
+      margin-bottom: 15px;
+      letter-spacing: 1px;
+    }
+    #home p {
+      color: #bdbdbd;
+      max-width: 500px;
+    }
+    #home .coffee-img {
+      width: 220px;
+      opacity: 0.9;
+      filter: grayscale(20%) brightness(0.95);
+      transition: transform 0.4s ease;
+    }
+    #home .coffee-img:hover {
+      transform: scale(1.05);
+      filter: grayscale(0%);
+    }
+
+    /* === ABOUT === */
+    #about {
+      background: #111;
+      border-top: 1px solid #2a2a2a;
+      border-bottom: 1px solid #2a2a2a;
+      padding-bottom: 150px;
+    }
+    #about h1 {
+      color: #fff;
+      font-size: 2.2em;
+      margin-bottom: 20px;
+    }
+    #about p {
+      color: #c7c7c7;
+      max-width: 700px;
+      margin: 0 auto 40px auto;
+    }
+    .photo-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 15px;
+      justify-items: center;
+      margin-top: 30px;
+    }
+    .photo-grid img {
+      width: 100%;
+      max-width: 250px;
+      border-radius: 12px;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      box-shadow: 0 0 15px rgba(0,0,0,0.5);
+    }
+    .photo-grid img:hover {
+      transform: scale(1.05);
+      box-shadow: 0 4px 25px rgba(255, 255, 255, 0.15);
+    }
+
+    /* === SOCIAL MEDIA === */
+    #social {
+      background: #0e0e0e;
+      border-top: 1px solid #2a2a2a;
+    }
+    .social-icons {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 35px;
+      margin-top: 30px;
+    }
+    .social-icons a img {
+      width: 65px;
+      height: 65px;
+      transition: transform 0.3s ease, opacity 0.3s ease;
+      filter: brightness(0.9);
+    }
+    .social-icons a img:hover {
+      transform: scale(1.1);
+      opacity: 1;
+      filter: brightness(1);
+    }
+
+    /* === PORTFOLIO === */
+    #portfolio {
+      background: #111;
+      border-top: 1px solid #2a2a2a;
+    }
+    #portfolio h2 {
+      color: #fff;
+      font-size: 2em;
+      margin-bottom: 20px;
+    }
+    iframe {
+      width: 80%;
+      height: 280px;
+      border-radius: 10px;
+      border: none;
+      max-width: 700px;
+      box-shadow: 0 0 20px rgba(0,0,0,0.6);
+    }
+
+    /* === FOOTER === */
+    footer {
+      text-align: center;
+      padding: 25px 0;
+      background: #0b0b0b;
+      color: #777;
+      font-size: 0.9em;
+      border-top: 1px solid #222;
+      letter-spacing: 1px;
+    }
+
+    /* === SPASI UNTUK FIXED NAVBAR === */
+    .spacer {
+      height: 120px;
+    }
+
+    /* === RESPONSIVE MOBILE === */
+    @media (max-width: 768px) {
+      #home {
+        flex-direction: column;
+        text-align: center;
+      }
+      #home .coffee-img {
+        width: 160px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav> <a href="index.html"><img src="ChatGPT Image Oct 13, 2025, 11_12_06 AM-modified.png" alt="Logo" class="logo"></a> 
+    <ul>
+      <li><a href="#home.html">Home</a></li>
+      <li><a href="profile.html">Profile</a></li>
+      <li><a href="portfolio.html">Portfolio</a></li>
+      <li><a href="contact us.html">Contact Us</a></li>
+    </ul>
+  </nav>
+
+  <div class="spacer"></div>
+
+ <!-- BAGIAN HOME YANG DIUPDATE -->
+<section id="home">
+  <div class="home-text">
+    <h1>Welcome to My Website</h1>
+    <p>Halo, saya <strong>Jonathan Edbert</strong> — mahasiswa STMIK LIKMI jurusan Sistem Informasi Digital Enterprise Information System.</p>
+  </div>
+  <img src="ChatGPT_Image_Oct_13__2025__10_44_15_AM-removebg-preview.png" alt="Coffee Cup" width="300" height="500" class="coffee-img"> <style>.photo-grid img {
+  width: 100%;
+  max-width: 250px;
+  border-radius: 12px;
+  transition: transform 0.35s ease, box-shadow 0.35s ease;
+  box-shadow: 0 0 15px rgba(0, 0, 0, 0.5);
+  cursor: zoom-in;
+}
+
+.photo-grid img:hover {
+  transform: scale(1.35); /* Zoom lebih besar */
+  z-index: 10;
+  position: relative;
+  box-shadow: 0 8px 35px rgba(255, 255, 255, 0.25);
+}
+</style>
+</section>
+
+<style>
+  #home .coffee-img {
+    width: 280px; /* Diperbesar dari 220px */
+    opacity: 0.95;
+    transform: rotate(-10deg); /* Sedikit miring ke kiri */
+    filter: grayscale(10%) brightness(1);
+    transition: transform 0.4s ease, filter 0.4s ease;
+  }
+
+  #home .coffee-img:hover {
+    transform: rotate(-10deg) scale(1.05);
+    filter: grayscale(0%) brightness(1.05);
+  }
+
+  @media (max-width: 768px) {
+    #home .coffee-img {
+      width: 200px;
+      transform: rotate(-8deg);
+    }
+  }
+</style>
+
+
+
+<!-- FOOTER -->
+  <section id="social">
+  <h1>Connect With Me</h1>
+  <div class="social-icons">
+    <a href="https://www.instagram.com/edblss/" target="_blank">
+      <img src="icons8-instagram-50.png" alt="Instagram">
+    </a>
+    <a href="https://open.spotify.com/user/uqj8brgvi6llq7kvfa7tl0yuz?si=25530a739e8843c8" target="_blank">
+      <img src="icons8-spotify-logo-50.png" alt="TikTok">
+    </a>
+    <a href="https://www.tiktok.com/@noctislk?is_from_webapp=1&sender_device=pc" target="_blank">
+      <img src="icons8-tiktok-50.png" alt="Spotify">
+    </a>
+  </div>
+
+</section>
+	
+	<footer class="social">
+  <a href="portfolio.html" class="footer-btn">To My Portfolio</a>
+<style>.footer-btn {
+  display: inline-block;
+  padding: 12px 25px;
+  background: #777;
+  color: #000;
+  font-weight: bold;
+  text-decoration: none;
+  border-radius: 8px;
+  margin-top: 15px;
+  transition: 0.3s ease;
+}
+
+.footer-btn:hover {
+  background: #cfcfcf;
+  transform: scale(1.05);
+}
+</style>
+	</footer>
+	
+
+<footer>
+  <p>© 2025 Jonathan Edbert. All rights reserved.</p>
+  </footer>
+
+</body>
+</html>

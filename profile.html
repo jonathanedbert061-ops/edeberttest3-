@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jonathan Edbert | Portfolio</title>
+  <style>
+    /* === RESET DASAR === */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html, body {
+      overflow-x: hidden;
+      background: radial-gradient(circle at center, #1b1b1b 0%, #0d0d0d 100%);
+      color: #eaeaea;
+      font-family: 'Poppins', sans-serif;
+      line-height: 1.6;
+      scroll-behavior: smooth;
+    }
+
+    /* === BATAS LEBAR HALAMAN === */
+    .container {
+      max-width: 950px;
+      margin: 0 auto;
+      padding: 0 15px;
+    }
+
+    /* === NAVBAR === */
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      background: rgba(20, 20, 20, 0.95);
+      backdrop-filter: blur(6px);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 22px 45px;
+      box-shadow: 0 2px 15px rgba(0, 0, 0, 0.7);
+      z-index: 1000;
+    }
+    nav img.logo {
+      height: 70px;
+      width: auto;
+      filter: drop-shadow(0 0 6px rgba(255,255,255,0.1));
+    }
+    nav ul {
+      list-style: none;
+      display: flex;
+      margin: 0;
+      padding: 0;
+    }
+    nav ul li {
+      margin-left: 35px;
+    }
+    nav ul li a {
+      color: #dcdcdc;
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 1.1em;
+      transition: color 0.3s ease;
+    }
+    nav ul li a:hover {
+      color: #ffffff;
+    }
+
+    /* === SECTION === */
+    section {
+      padding: 120px 20px;
+      text-align: center;
+      min-height: 100vh;
+    }
+
+    /* === HOME === */
+    #home {
+      display: flex;
+      flex-direction: row;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      gap: 60px;
+      background: radial-gradient(circle at center, #222 0%, #0f0f0f 100%);
+      text-align: left;
+    }
+    #home .home-text {
+      max-width: 450px;
+    }
+    #home h1 {
+      font-size: 2.8em;
+      color: #fff;
+      margin-bottom: 15px;
+      letter-spacing: 1px;
+    }
+    #home p {
+      color: #bdbdbd;
+      max-width: 500px;
+    }
+    #home .coffee-img {
+      width: 220px;
+      opacity: 0.9;
+      filter: grayscale(20%) brightness(0.95);
+      transition: transform 0.4s ease;
+    }
+    #home .coffee-img:hover {
+      transform: scale(1.05);
+      filter: grayscale(0%);
+    }
+
+    /* === ABOUT === */
+    #about {
+      background: #111;
+      border-top: 1px solid #2a2a2a;
+      border-bottom: 1px solid #2a2a2a;
+      padding-bottom: 150px;
+    }
+    #about h1 {
+      color: #fff;
+      font-size: 2.2em;
+      margin-bottom: 20px;
+    }
+    #about p {
+      color: #c7c7c7;
+      max-width: 700px;
+      margin: 0 auto 40px auto;
+    }
+    .photo-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 15px;
+      justify-items: center;
+      margin-top: 30px;
+    }
+    .photo-grid img {
+      width: 100%;
+      max-width: 250px;
+      border-radius: 12px;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      box-shadow: 0 0 15px rgba(0,0,0,0.5);
+    }
+    .photo-grid img:hover {
+      transform: scale(1.05);
+      box-shadow: 0 4px 25px rgba(255, 255, 255, 0.15);
+    }
+
+    /* === SOCIAL MEDIA === */
+    #social {
+      background: #0e0e0e;
+      border-top: 1px solid #2a2a2a;
+    }
+    .social-icons {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 35px;
+      margin-top: 30px;
+    }
+    .social-icons a img {
+      width: 65px;
+      height: 65px;
+      transition: transform 0.3s ease, opacity 0.3s ease;
+      filter: brightness(0.9);
+    }
+    .social-icons a img:hover {
+      transform: scale(1.1);
+      opacity: 1;
+      filter: brightness(1);
+    }
+
+    /* === PORTFOLIO === */
+    #portfolio {
+      background: #111;
+      border-top: 1px solid #2a2a2a;
+    }
+    #portfolio h2 {
+      color: #fff;
+      font-size: 2em;
+      margin-bottom: 20px;
+    }
+    iframe {
+      width: 80%;
+      height: 280px;
+      border-radius: 10px;
+      border: none;
+      max-width: 700px;
+      box-shadow: 0 0 20px rgba(0,0,0,0.6);
+    }
+
+    /* === FOOTER === */
+    footer {
+      text-align: center;
+      padding: 25px 0;
+      background: #0b0b0b;
+      color: #777;
+      font-size: 0.9em;
+      border-top: 1px solid #222;
+      letter-spacing: 1px;
+    }
+
+    /* === SPASI UNTUK FIXED NAVBAR === */
+    .spacer {
+      height: 120px;
+    }
+
+    /* === RESPONSIVE MOBILE === */
+    @media (max-width:768px){
+      #home {
+        flex-direction: column;
+        text-align: center;
+      }
+      #home .coffee-img {
+        width: 160px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav> <a href="index.html"><img src="ChatGPT Image Oct 13, 2025, 11_12_06 AM-modified.png" alt="Logo" class="logo"></a>
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="profile.html">Profile</a></li>
+      <li><a href="portfolio.html">Portfolio</a></li>
+      <li><a href="contact us.html">Contact us</a></li>
+    </ul>
+  </nav>
+
+  <div class="spacer"></div>
+
+ <!-- BAGIAN HOME YANG DIUPDATE -->
+
+<style>
+  #home .coffee-img {
+    width: 280px; /* Diperbesar dari 220px */
+    opacity: 0.95;
+    transform: rotate(-10deg); /* Sedikit miring ke kiri */
+    filter: grayscale(10%) brightness(1);
+    transition: transform 0.4s ease, filter 0.4s ease;
+  }
+
+  #home .coffee-img:hover {
+    transform: rotate(-10deg) scale(1.05);
+    filter: grayscale(0%) brightness(1.05);
+  }
+
+  @media (max-width: 768px) {
+    #home .coffee-img {
+      width: 200px;
+      transform: rotate(-8deg);
+    }
+  }
+ </style>
+
+	
+  </section>
+
+  <!-- ABOUT -->
+ <!-- ABOUT --> <section id="about"> <h1>Tentang Saya</h1>  <!-- FOTO PROFIL BULAT -->
+    <div style="display: flex; justify-content: center; margin-bottom: 25px;">
+      <img src="WhatsApp Image 2025-11-29 at 21.25.47_920e8057-modified.png" 
+           alt="Foto Profil" 
+           style="
+              width: 180px;
+              height: 180px;
+              object-fit: cover;
+              border-radius: 50%;
+              border: 4px solid #444;
+              box-shadow: 0 0 12px rgba(0,0,0,0.6);
+           ">
+</div><p><body> <div class="container"> <h2>Profil Mahasiswa</h2> <div class="profile"> <p><span class="label">Nama:</span> Jonathan Edbert Immanuel Nikijuluw</p> <p><span class="label">Tanggal Lahir:</span> 12 Maret 2006</p> <p><span class="label">Asal Sekolah:</span> SMA Advent Bandung</p> <p><span class="label">Jurusan:</span> IPS</p> <p><span class="label">Status:</span> Mahasiswa</p> <p><span class="label">Jurusan:</span> Digital Enterprise Information System</p> </div> <div class="footer"> </div> </div> </body>
+		
+		
+		Di luar kegiatan akademik, saya suka bermain basket, bermain gitar, mendengarkan musik, serta pergi ke tempat yang memiliki nuansa alam.</p>
+    <div class="photo-grid">
+      <img src="WhatsApp Image 2025-10-12 at 16.53.49_74b73baa.jpg" alt="Foto 1">
+      <img src="WhatsApp Image 2025-10-13 at 10.06.00_b872f127.jpg" alt="Foto 2">
+      <img src="WhatsApp Image 2025-10-12 at 16.56.06_6226cd4b.jpg" alt="Foto 3">
+      <img src="WhatsApp Image 2025-10-12 at 16.53.52_24144da3.jpg" alt="Foto 4">
+    </div>
+	  
+  </section>
+
+  
+<!-- FOOTER -->
+  <footer>
+    <p>© 2025 Jonathan Edbert. All rights reserved.</p>
+  </footer>
+
+</body>
+</html>
